@@ -1,6 +1,3 @@
-#### JavaScript
-***
-
 ## Syntax and Semantics
 ***
 
