@@ -1,14 +1,14 @@
-### JavaScript
+#### JavaScript
 ***
 
-##Syntax and Semantics
+## Syntax and Semantics
 ***
 
-##Data Structures and Libraries
+## Data Structures and Libraries
 ***
 
-##Supported Paradigms
+## Supported Paradigms
 ***
 
-##Under the Hood
+## Under the Hood
 ***
