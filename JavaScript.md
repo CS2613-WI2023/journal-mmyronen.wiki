@@ -196,12 +196,100 @@ JavaScript also supports procedural programming and object oriented programming.
 ### Procedural Programming 
 [Procedural programming](https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms) uses a top-down approach to programming. It solves each problem step by step, but can cause limitations when used on bigger, more complex problems, as the code may not be [reusable or scalable](https://dev.to/jjablonskiit/functional-vs-object-oriented-vs-procedural-programming-2lc5).
 
-### Object Oriented Programming
-In general, OOP has more [reusability](https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms) than procedural programming.  
+This is an [example](https://dev.to/vcpablo/javascript-from-procedural-to-functional-3cp6) of procedural programming in JavaScript.
+```
+const JUNIOR_AVERAGE_SALARY = 7000
+const MID_AVERAGE_SALARY = 10000
+const SENIOR_AVERAGE_SALARY = 13000
 
+for(let developer of developers) {
+  let lastThreeMonthsTotalEarnings = 0
+
+  for(let earning of developer.earnings) {
+    lastThreeMonthsTotalEarnings += earning.amount
+  }
+
+  developer.averageSalary = lastThreeMonthsTotalEarnings / 
+  developer.earnings.length
+
+  if(developer.level === 'junior') {
+    if(developer.averageSalary === JUNIOR_AVERAGE_SALARY) {
+      developer.averagePosition = 'equal'
+    } else if(developer.averageSalary > JUNIOR_AVERAGE_SALARY) {
+      developer.averagePosition = 'above'
+    } else {
+      developer.averagePosition = 'below'
+    }
+  }
+
+  if(developer.level === 'mid') {
+    if(developer.averageSalary === MID_AVERAGE_SALARY) {
+      developer.averagePosition = 'equal'
+    } else if(developer.averageSalary > MID_AVERAGE_SALARY) {
+      developer.averagePosition = 'above'
+    } else {
+      developer.averagePosition = 'below'
+    }
+  }
+
+  if(developer.level === 'senior') {
+    if(developer.averageSalary === SENIOR_AVERAGE_SALARY) {
+      developer.averagePosition = 'equal'
+    } else if(developer.averageSalary > SENIOR_AVERAGE_SALARY) {
+      developer.averagePosition = 'above'
+    } else {
+      developer.averagePosition = 'below'
+    }
+  }
+}
+```
+
+### Object Oriented Programming
+In general, OOP has more [reusability](https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms) than procedural programming. It also [eliminates redundancy ](https://dev.to/alamin__yusuf/paradigms-in-javascript-1m31) in code. This is an example of OOP in JavaScript.
+```
+import { Horse } from "./Horse.js";
+
+export class RaceHorse extends Horse {
+    constructor(name, age, costToRent, saddle, won){
+        super(name, age, costToRent, saddle);
+        this.won = won;
+    }
+    
+    get getNumWins(){
+        return this.won;
+    }
+
+    anotherWin(){
+        this.won += 1;
+    }
+
+    getSaddle(){
+        return this.saddle;
+    }
+
+    getHorseInfo(check){
+        if(check === true){
+            return (super.getHorseInfo() + "\n\tRaces won: " + this.won);
+        } 
+        else if(check === false){
+            return super.getHorseInfo();
+        }
+    }
+
+    getLessonCost(){
+        if(this.won>=3){
+            return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(super.getCostToRent*1.33*this.won);
+        }
+        else{
+            return super.getCostToRent();
+        }
+    }
+
+}
+```
 
 ### Inheritance
-Inheritance is supported by JavaScript (and is generally used in OOP????). You must export the parent class, and import it into the child class ([refer to the classes portion](https://github.com/CS2613-WI2023/journal-mmyronen/wiki/JavaScript)). You must also use the keyword `extends` in the child class. The constructor uses the keyword `super` to inherit the properties from the parent class. `super` can also be used to inherit functions. 
+Inheritance is supported by JavaScript and is one of the core concepts of [OOP](https://stackify.com/oop-concept-inheritance/#:~:text=Inheritance%20is%20one%20of%20the,set%20of%20attributes%20and%20methods.). You must export the parent class, and import it into the child class ([refer to the classes portion](https://github.com/CS2613-WI2023/journal-mmyronen/wiki/JavaScript)). You must also use the keyword `extends` in the child class. The constructor uses the keyword `super` to inherit the properties from the parent class. `super` can also be used to inherit functions. 
 ```
 import { Horse } from "./Horse.js";
 
@@ -227,6 +315,7 @@ class RaceHorse extends Horse {
 Multiple inheritance is genrally not accepted. However, [mixins](https://rasaturyan.medium.com/multiple-inheritance-in-javascript-es6-4999e4b6584c) may be used extend classes combined together. 
 
 ## Asynchronous Programming
+Asynchronous programming allo 
 
 # Under the Hood
 
