@@ -315,7 +315,39 @@ class RaceHorse extends Horse {
 Multiple inheritance is genrally not accepted. However, [mixins](https://rasaturyan.medium.com/multiple-inheritance-in-javascript-es6-4999e4b6584c) may be used extend classes combined together. 
 
 ## Asynchronous Programming
-Asynchronous programming allo 
+Asynchronous programming allows us to run multiple tasks at the same time. This is especially helpful when you have a potentially long running task, but want to run other tasks [simultaneously](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Introducing).  
+
+To implement asynchronous programming in JavaScript, you must use the key word `async` when making a function. This function will be called and then returns a Promise. You can call an asynchronous function multiple times, at the same time, and then `await` your Promise. This is an example of asynchronous programming:
+```
+async function haircut(name, duration){
+    return new Promise(resolve => {
+        console.log(`Starting to cut ${name}'s hair!`);
+        setTimeout(() => {
+            resolve(console.log(name + " has a brand-new haircut!"))
+        }, duration)
+    })
+
+}
+
+async function Salon(){
+    const names = ["Ed", "Jo", "Rose", "Katie", "David", "Kristin"];
+    const times = [4000, 5000, 10000, 6500, 2500, 4500];
+    
+    const [call1, call2, call3, call4, call5, call6] = await Promise.all([
+        haircut(names[0], times[0]),
+        haircut(names[1], times[1]),
+        haircut(names[2], times[2]),
+        haircut(names[3], times[3]),
+        haircut(names[4], times[4]),
+        haircut(names[5], times[5])
+    ]);
+
+    console.log("All hair cuts are done now!");
+
+}
+
+Salon();
+```
 
 # Under the Hood
 
