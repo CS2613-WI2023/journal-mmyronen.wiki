@@ -1,14 +1,236 @@
-## Syntax and Semantics
-***
+# Syntax and Semantics
+## [Variables](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/)
+It is considered good practice to avoid global variables, and instead use local variables. To declare local variables with `var`, `let`, or `const.`
 
-## Data Structures and Libraries
-***
+### var
 
-## Supported Paradigms
-***
+`var` is used to declare function/locally scoped variables in a function. However, if `var` is assigned outside of a function, then it becomes globally scoped. 
 
-## Under the Hood
-***
+```
+var greeter = "hey hi";
 
-## Final Thoughts
-***
+function newFunction() {
+   var hello = "hello";
+}
+```
+In the [example](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/) above, we can conclude that the variable greeter is globally scoped, while the variable hello is function scoped.
+
+However, `var` becomes problematic when you redeclare a variable without meaning to. For [example](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/):
+```
+var greeter = "hey hi";
+var times = 4;
+
+if (times > 3) {
+   var greeter = "say Hello instead"; 
+}
+```
+If you knowingly redeclared greeter, then there is no problem. Though, if you did not remember that you had declared greeter before you might end up with a syntax error later on. This is especially important for longer, more complex code. 
+
+### let
+
+Instead of `var`, `let` is more preferrable for declaration of variables in most cases. First, `let` variables are block scoped, meaning you can only access them within the {} they were declared in. 
+```
+let greeting = "say Hi";
+let times = 4;
+
+if (times > 3) {
+    let hello = "say Hello instead";
+    console.log(hello);// "say Hello instead"
+}
+console.log(hello) // hello is not defined
+```
+As we can see in the [example](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/) above, accessing the variable outside of the if statement would result in an error as hello is not defined outside of the if statement. 
+
+Another key thing about `let` variables is that they can be updated but not redeclared. 
+
+AKA this is perfectly acceptable:
+```
+let greeting = "say Hi";
+greeting = "say Hello instead";
+```
+but this would cause an error:
+```
+let greeting = "say Hi";
+let greeting = "say Hello instead"; // error: Identifier 'greeting' has already been declared
+```
+Unless the variable is defined in different scopes, such as:
+```
+let greeting = "say Hi";
+if (true) {
+   let greeting = "say Hello instead";
+   console.log(greeting); // "say Hello instead"
+}
+console.log(greeting); // "say Hi"
+```
+
+### const
+
+`const` is used to declare local variables for constant values. Like `let` variables, `const` variables are also block scoped. However, const variables cannot be updated or re-declared. It should be noted that this does not apply for properties of objects (yet the object itself cannot be re-declared). For example:
+```
+const greeting = {
+   message: "say Hi",
+   times: 4
+}
+////This is not acceptable
+greeting = {
+   words: "Hello",
+   number: "five"
+} // error:  Assignment to constant variable.
+
+////But we can do this
+greeting.message = "say Hello instead"; //updates value of message
+```
+It is [good practice](https://www.w3schools.com/js/js_best_practices.asp) to declare objects and arrays with `const` to not make any accidental changes.
+
+### [Hoisting of Variables](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/)
+
+It should be noted that `var` variables are hoisted to the top of their scope and initialized to a value of undefined. `let` and `const` variables are also hoisted at the top but are not initialized.
+
+### [Automatic Type Conversions](https://www.w3schools.com/js/js_best_practices.asp)
+
+JavaScript is loosely typed so it is important to understand that a variable's data type can be changed. For example:
+```
+let x = "Hello";     // typeof x is a string
+x = 5;               // changes typeof x to an integer
+
+//during mathematical operations JavaScript can turn numbers into stings or NaN
+let x = 5 + 7;       // x.valueOf() is 12,  typeof x is an integer
+let x = 5 + "7";     // x.valueOf() is 57,  typeof x is a string
+let x = 5 - 7;       // x.valueOf() is -2,  typeof x is a number
+let x = 5 - "7";     // x.valueOf() is -2,  typeof x is a number
+let x = "5" - 7;     // x.valueOf() is -2,  typeof x is a number
+let x = 5 - "x";     // x.valueOf() is NaN, typeof x is a number
+```
+## [Comparisons](https://www.w3schools.com/js/js_best_practices.asp)
+
+To avoid syntax errors `===` should be used to compare values as it always compare both types and values. Meanwhile `==` converts to matching types before comparison of values. 
+
+## [Classes](https://www.w3schools.com/js/js_classes.asp)
+A class is a template for JavaScript objects. To create a class in JavaScript the keyword `class` must be used. The class must also have a constructor. For example:
+```
+class Horse{
+   constructor(material, width, cost){
+      this.material = material;
+      this.width = width;
+      this.cost = cost;
+   }
+}
+```
+
+To use a class, you can use the class to create objects. If you are using the class in another class or file (such as a driver) you must import it:
+```
+import { Horse } from "./Horse.js";
+
+const h2 = new Horse("Callie", 3, 102, new Saddle("Leather", 50, 75));
+```
+Note that if you import a class, you must also use the key word export when creating a class:
+```
+export class Horse{...}
+```
+
+## [Accessor and Mutator Methods](https://www.programiz.com/javascript/getter-setter)
+
+Accessor and mutator methods (aka setters and getters) are used to access and change properties of an object. 
+
+```
+get getName() {
+    return this.name;
+}
+
+set setName(newName){
+     this.name = newName;
+}
+```
+
+## [Output and Formatting](https://www.howtogeek.com/devops/ways-to-format-console-output-in-javascript/)
+`console.log()` is used to output to the console. Variables can be output to console using [template literals](https://www.digitalocean.com/community/tutorials/understanding-template-literals-in-javascript) `${variable}`. For example:
+```
+async function haircut(name, duration){
+   ...
+   console.log(`Starting to cut ${name}'s hair!`);
+   ...
+}  
+```
+
+# Data Structures and Libraries
+
+
+# Supported Paradigms
+
+## [Declarative Programming](https://dev.to/alamin__yusuf/paradigms-in-javascript-1m31)
+Functional programming mainly uses small ([pure](https://www.infoworld.com/article/3613715/what-is-functional-programming-a-practical-guide.html)) functions to solve a problem. Functional programming [does not](https://opensource.com/article/17/6/functional-javascript) use loops, variable declarations, void functions, object mutations, and such to solve problems.  JavaScript supports functional programming. JavaScript functions can involve closures and lambdas to achieve a certain task in a functional way as well. For [example](https://dev.to/alamin__yusuf/paradigms-in-javascript-1m31):
+```
+const developers = [
+  {
+    name: "James",
+    yearsOfExperience: 2,
+    language: "javascript",
+  },
+  {
+    name: "Adam",
+    yearsOfExperience: 5,
+    language: "javascript",
+  }
+];
+
+function listDevelopers() {
+  developers.forEach((developer) => {
+    const { name, experience_year, language } = developer;
+    console.log(
+      `${name} has ${yearsOfExperience} years of experience in ${language}`
+    );
+  });
+}
+
+function closure() {
+  const name = "Carl";
+  return function greeting() {
+    return "Hello" + name;
+  };
+}
+```
+
+## Imperative Programming
+JavaScript also supports procedural programming and object oriented programming.
+
+### Procedural Programming 
+[Procedural programming](https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms) uses a top-down approach to programming. It solves each problem step by step, but can cause limitations when used on bigger, more complex problems, as the code may not be [reusable or scalable](https://dev.to/jjablonskiit/functional-vs-object-oriented-vs-procedural-programming-2lc5).
+
+### Object Oriented Programming
+In general, OOP has more [reusability](https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms) than procedural programming.  
+
+
+### Inheritance
+Inheritance is supported by JavaScript (and is generally used in OOP????). You must export the parent class, and import it into the child class ([refer to the classes portion](https://github.com/CS2613-WI2023/journal-mmyronen/wiki/JavaScript)). You must also use the keyword `extends` in the child class. The constructor uses the keyword `super` to inherit the properties from the parent class. `super` can also be used to inherit functions. 
+```
+import { Horse } from "./Horse.js";
+
+class RaceHorse extends Horse {
+    constructor(name, age, costToRent, saddle, won){
+        super(name, age, costToRent, saddle);
+        this.won = won;
+    }
+
+    ...
+    
+    getHorseInfo(check){
+        if(check === true){
+            return (super.getHorseInfo() + "\n\tRaces won: " + this.won);
+        } 
+        else if(check === false){
+            return super.getHorseInfo();
+        }
+    }
+}
+
+```
+Multiple inheritance is genrally not accepted. However, [mixins](https://rasaturyan.medium.com/multiple-inheritance-in-javascript-es6-4999e4b6584c) may be used extend classes combined together. 
+
+## Asynchronous Programming
+
+# Under the Hood
+
+
+Java Script is mainly used for web development in combination with html. Uses the JSON data structure. 
+
+# Final Thoughts
