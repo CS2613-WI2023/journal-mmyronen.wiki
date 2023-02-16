@@ -154,6 +154,70 @@ async function haircut(name, duration){
 
 # Data Structures and Libraries
 
+## Arrays
+As stated in the variables portion of this page, arrays should always be declared with the key word `const`. There are three ways to declare an array in JavaScript with the following [syntax](https://www.w3schools.com/js/js_arrays.asp):
+```
+const arr1 = [] // creates empty array
+const arr2 = [item1, item2, ...] // creates an array with objects  
+const arr3 = new Array() // creates empty array similar to arr1
+const arr4 = new Array(item1, item2, item3, ...) // creates an array similar to arr2
+```
+It should be noted that arr2 and arr4 initialize an an instance of an Array object, while arr1 and arr3 create an array [literal](https://www.codecademy.com/forum_questions/5278dd0a548c359b4400ba12#:~:text=They%20are%20fundamentally%20similar.,the%20scenes%20for%20the%20literal).), however there is no difference other than the syntax.
+
+It should also be noted that spaces and line breaks are not important thus a declaration can span multiple lines such as:
+```
+const arr = [
+   item1, 
+   item2, 
+   ...
+];  
+```
+If an empty array is declared, then values can be assigned afterwards using the index:
+```
+const arr1[0] = "item 1";
+const arr1[2] = "item 2";
+```
+Some important [notes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) about Arrays in JavaScript:
+* JavaScript arrays are resizable (meaning you do not have to declare the length when initializing the array)
+* Arrays can contain a mix of different data types
+* The index always starts at 0
+* Array copy operations create shallow copies
+
+[2D arrays](https://www.freecodecamp.org/news/data-structures-in-javascript-with-examples/#arrays), or multidimensional arrays can also be declared in JavaScript.
+```
+const arr = [
+    [1,2,3],
+    [4,5,6],
+    [7,8,9],
+]
+```
+
+Useful Array methods:
+* `arr.includes('element')` searches an array for an element and returns true if the element is in the array, or false if the element is not in the array
+* `arr.length` returns the length of the array
+* `arr.pop()` removes the last element of the array (can be assigned to a variable also `var x = arr.pop)(`
+* `arr.push('element')` adds an element to the end of the list
+*`arr.splice(start, deleteCount, item1, item2, itemN)` If deleteCount = 0, then items will be added starting at index 'start'. If deleteCount > 0, then the items will replace the the number of deleted elements and replace with the new elements 
+
+## Object (hash tables)
+A collection of key - value pairs. [Syntax](https://www.freecodecamp.org/news/data-structures-in-javascript-with-examples/#stacks):
+```
+const obj = {
+    key1: "item1",
+    key2: "item2",
+    key3: "item3"
+}
+```
+Objects should be declared with `const` and then use curly braces to declare the object containing key-value pairs separated by a semi-colon.
+
+## [Other Data Structures](https://www.freecodecamp.org/news/data-structures-in-javascript-with-examples/)
+JavaScript supports many different data structures including:
+*Stacks
+*Queues
+*Singly Linked Lists & Doubly Linked Lists
+*Trees
+*Heaps
+*Graphs
 
 # Supported Paradigms
 
@@ -349,9 +413,24 @@ async function Salon(){
 Salon();
 ```
 
-# Under the Hood
+# [Under the Hood](https://blog.bitsrc.io/javascript-under-the-hood-632ccae06b27)
+JavaScript uses a JavaScript language to convert JS code into machine level language. There are many different JavaScript Engines but some popular ones are Chakra (Microsoft IE/Edge), SpiderMonkey (FireFox), V8 (Chrome, NodeJS). 
 
+An example of how this works: 
+![JavaScript Engine V8](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*t90aAbr94kX-jIon-JfOSg.jpeg)
 
-Java Script is mainly used for web development in combination with html. Uses the JSON data structure. 
+1) A **parser** identifies and classifies various parts of the program (looks for functions, variables, etc. using keywords)
+2) **AST (Abstract Syntax Trees)** then constructs a tree-like structures based on the classification from the parser
+3) The tree is passed off to the **interpreter** which produces bytecode. This bytecode can be used by the computer so the user does not have to wait
+4) At the same time, the **profiler** looks for any optimizations.
+5) Input from the profiler is then passed to the **compiler** which produces optimized low-level code such as Machine Code, which replaces the byte code.
+
+## Other Info
+* JavaScript is a scripting language, as the name implies. 
+* JavaScript is mainly used for web development in combination with html, however many [non-browser environments](https://developer.mozilla.org/en-US/docs/Web/JavaScript) use it such as Node.js.
+* JavaScript uses [garbage collection](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_Management) (a form of automatic memory management) to monitor memory allocation.
+* You cannot directly access memory through the language
 
 # Final Thoughts
+
+JavaScript is a fun, yet a possibly frustrating language when first starting out. I would like to expand my knowledge in JavaScript and continue on to learn html for web development.
