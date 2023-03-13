@@ -20,6 +20,7 @@ You can also declare **local** variables using `let` or `let*`. The [general syn
 For [example](https://docs.racket-lang.org/reference/let.html):
 ```
 (let ([x 5]) x)
+> 5
 ```
 An issue with `let` is that sometimes while the bindings are being creates, expressions cannot refer to bindings that have been made previously. For [example](https://courses.cs.washington.edu/courses/cse341/12au/racket/basics.html), this would cause an issue:
 ```
