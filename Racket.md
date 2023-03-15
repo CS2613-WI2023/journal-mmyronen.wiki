@@ -280,17 +280,23 @@ Some useful [methods](https://beautifulracket.com/explainer/lists.html) for list
 ```
 
 # Supported Paradigms
+## [Functional Programming](https://beautifulracket.com/funstacker/)
+Racket encourages functional programming as it encourages designing functions so they are self contained. All the information that a function needs is passed in as input. Functions provide a return value. which entirely replaces the old value. 
 
-## Functional Programming
-
-## Object Oriented Programming
+## [Object Oriented Programming](https://docs.racket-lang.org/reference/mzlib_class.html)
+Racket also supports Object Oriented Programming (OOP) as you can create classes and object in racket. Racket also supports inheritance, [polymorphism, abstraction](https://docs.racket-lang.org/ts-guide/types.html), and encapsulation, which are the four pillars of OOP. Therefore, Racket can support OOP, yet this is not the most efficient way to program in Racket. 
 
 ## Logic Programming
+Racket supports logic programming through its implementation of the programming languages miniKanren and Racklog. Languages like [miniKanren](https://docs.racket-lang.org/minikanren/index.html), [Racklog](https://docs.racket-lang.org/racklog/), [Rosette](https://emina.github.io/rosette/index.html), and [Frog](https://docs.racket-lang.org/frog/index.html) support logic programming because they are designed to provide a declarative and constraint-based approach to programming, which is well-suited for solving problems that involve reasoning and searching through possible solutions.
 
-## Imperative Programming
+## [Imperative Programming](https://beautifulracket.com/bf/an-imperative-expander.html)
+Racket supports imperative programming through its core language and its standard library. Imperative programming is a programming paradigm where programs are composed of statements that change the program's state over time. Racket supports imperative programming through its support for mutable data structures, control structures, procedure definitions, input and output functions, and macros. This allows programmers to write programs that modify the program's state over time and perform different actions depending on the program's state.
 
 ## Language Oriented Programming
+As stated in [Beautiful Racket](https://beautifulracket.com/appendix/why-lop-why-racket.html):
+> Language-oriented program­ming (aka LOP) is the idea of solving a program­ming problem by making a new program­ming language, and then writing a program with the new language. Often, these “little languages” are known as domain-specific languages or DSLs. Language-oriented program­ming is really an inter­face-design tech­nique. It’s unbeat­able for tasks that demand minimum nota­tion while preserving maximum preci­sion. Minimum nota­tion = the only nota­tion is what you permit. There is nothing extra­neous. Maximum preci­sion = the meaning of that nota­tion is exactly what you say. There is no scaf­folding or boil­er­plate. LOP gets to the point like nothing else. Racket is ideal for LOP because of its macro system. Macros are indis­pens­able for making languages because they make compiler-style code trans­for­ma­tions easy. Racket’s macro system is better than any other.
 
 # Under the Hood
 
 # Final Thoughts
+Personally, Racket has been the most frustrating language I have programmed in so far. It is unlike any language I have learned so far in my academic career, which made it particularly hard to understand. There are also very limited resources on racket (especially ones that are easy to understand if you don't know what you're looking at). Personally, I do not believe that I will continue to program in Racket, unless it is completely necessary for a future job or project. 
