@@ -206,6 +206,28 @@ Racket has  many different data structures and libraries as listed below:
 
 Unfortunately, due to the nature of our assignments I only familiarized myself with pairs and lists.
 
+## [Pairs](https://docs.racket-lang.org/reference/pairs.html)
+A pair in racket combines exactly two elements. They can be declared using the `cons` keyword. The first element can be accessed using `car` and the second element can be accessed using `cdr`. 
+```
+(define x (cons 1 2))
+
+(car x)   ; 1
+(cdr x)   ; 2
+
+```
+Some other methods a pair might use are: 
+```
+; pair? -> checks if something is a pair
+(pair? (cons 1 2))   ; #t
+(pair? '())          ; #f
+(pair? 1)            ; #f
+
+; null? -> checks if the pair is empty 
+(null? (cons 1 2))   ; #f
+(null? '())          ; #t
+(null? 1)            ; #f
+```
+
 ## List
 To declare a list in racket, you must use the `list` key word or using `'`. Some [examples](https://beautifulracket.com/explainer/lists.html) include: 
 ```
@@ -258,6 +280,16 @@ Some useful [methods](https://beautifulracket.com/explainer/lists.html) for list
 ```
 
 # Supported Paradigms
+
+## Functional Programming
+
+## Object Oriented Programming
+
+## Logic Programming
+
+## Imperative Programming
+
+## Language Oriented Programming
 
 # Under the Hood
 
