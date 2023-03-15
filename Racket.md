@@ -201,9 +201,61 @@ The general syntax for a while loop in racket is `(while test body ...)`. Repeti
   (set! i (+ i 1)))
 ```
 # Data Structures and Libraries
-## List
+Racket has  many different data structures and libraries as listed below:
+![image](https://user-images.githubusercontent.com/113137184/225374149-4cfab2c0-89d1-4d4c-a6fa-4b44e056a22f.png)
 
-## Map
+Unfortunately, due to the nature of our assignments I only familiarized myself with pairs and lists.
+
+## List
+To declare a list in racket, you must use the `list` key word or using `'`. Some [examples](https://beautifulracket.com/explainer/lists.html) include: 
+```
+(list 1 2 3)    ; prints '(1 2 3)
+(list)          ; prints '()
+(list a b c)    ; error: `a` is not defined
+'(1 2 3)        ; (list '1 '2 '3)
+'()             ; (list)
+'(a b c)        ; (list 'a 'b 'c)
+```
+Some useful [methods](https://beautifulracket.com/explainer/lists.html) for lists in racket include:
+```
+; list? -> tests if something is a list
+(list? '()) ; #t
+(list? '(1 2 3)) ; #t
+(list? 123) ; #f
+
+; empty? (equivalent to null?) -> tests if some­thing is an empty list
+(empty? '()) ; #t
+(empty? '(1 2 3)) ; #f
+(empty? 123) ; #f
+
+; length -> gets the number of elements in a list
+(length '()) ; 0
+(length '(1 2 3)) ; 3
+
+; apply -> append a list of values to the argu­ment list for a func­tion
+(+ 1 2 3 4 5 6 7 8 9) ; 45
+(apply + '(1 2 3 4 5 6 7 8 9)) ; 45
+(apply + 1 2 3 4 5 '(6 7 8 9)) ; 45
+
+; map -> applies a func­tion to every value in a list, and get back a list of return values
+(map abs (list -1 2 -3 4)) ; '(1 2 3 4)
+(map + '(1 2 3 4) '(10 20 30 40)) ; '(11 22 33 44)
+
+; cons -> insert a value at the front of a list.
+(cons 1 '(2 3 4)) ; '(1 2 3 4)
+
+; append -> join multiple lists into a single list
+(append '(1 2 3) '(4 5 6) '(7 8 9)) ; '(1 2 3 4 5 6 7 8 9)
+
+; car or first -> get the first value of a list 
+(car '(1 2 3 4)) ; 1
+(first '(1 2 3 4)) ; 1
+
+; cdr or rest -> get the tail of a list after the first value, which is always a list (though possibly empty).
+(cdr '(1 2 3 4)) ; '(2 3 4)
+(rest '(1 2 3 4)) ; '(2 3 4)
+(cdr '(one-item)) ; '()
+```
 
 # Supported Paradigms
 
