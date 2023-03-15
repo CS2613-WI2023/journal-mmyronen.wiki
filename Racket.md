@@ -298,5 +298,9 @@ As stated in [Beautiful Racket](https://beautifulracket.com/appendix/why-lop-why
 
 # Under the Hood
 
+Version 8.8 uses the [CS Compilation](https://docs.racket-lang.org/reference/implementations.html#%28tech._bc%29) modes. While the CS implementation of Racket supports machine code, machine-independent, interpreted, and JIT compilation modes, the [default](https://docs.racket-lang.org/reference/compiler.html) mode is a hybrid of the machine-code and interpreter mode. [The interpreter mode is used only for the outer contour of an especially large linklet, and machine-code mode is used for functions that are small enough within that outer contour. “Small enough” is determined by the PLT_CS_COMPILE_LIMIT environment variable, and the default value of 10000 means that most Racket modules have no interpreted component.](https://docs.racket-lang.org/reference/compiler.html)
+
+Racket uses [garbage collection](https://docs.racket-lang.org/reference/eval-model.html#%28tech._garbage._collection%29) to manage memory. Its generational garbage collector divides the heap into multiple generations and scans it periodically to identify and free memory that is no longer in use. Racket's memory management system is designed to be efficient and automatic, allowing programmers to focus on writing code rather than worrying about memory allocation and deallocation. Additionally, Racket provides features for managing memory explicitly, such as the malloc and free procedures.
+
 # Final Thoughts
 Personally, Racket has been the most frustrating language I have programmed in so far. It is unlike any language I have learned so far in my academic career, which made it particularly hard to understand. There are also very limited resources on racket (especially ones that are easy to understand if you don't know what you're looking at). Personally, I do not believe that I will continue to program in Racket, unless it is completely necessary for a future job or project. 
