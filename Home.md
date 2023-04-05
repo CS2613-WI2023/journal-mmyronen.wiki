@@ -3,3 +3,5 @@
 
 [Racket](https://github.com/CS2613-WI2023/journal-mmyronen/wiki/Racket)
 
+[MATLAB](https://github.com/CS2613-WI2023/journal-mmyronen/wiki/MATLAB)
+
