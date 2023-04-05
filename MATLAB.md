@@ -173,7 +173,7 @@ This will call the myFunction function with an input of 5, and store the result 
 # Data Structures and Libraries
 The main data structures in Matlab are arrays, cell arrays, and tables.
 
-## Arrays
+## [Arrays](https://www.mathworks.com/help/matlab/learn_matlab/matrices-and-arrays.html)
 Arrays are the fundamental data structure in Matlab, and they can be used to store both numerical and non-numerical data. Matlab supports several types of arrays, including vectors, matrices, and multidimensional arrays.
 
 The general syntax to make an array is using the `[]` brackets:
@@ -189,7 +189,7 @@ E = linspace(0, 1, 5); % creates a linearly spaces row vector [0, 0.25, 0.5, 0.7
 F = logspace(0, 2, 3); % creates a logarithmically spaced row vector [1, 10, 100]
 ```
 
-## Cell Arrays 
+## [Cell Arrays](https://www.mathworks.com/help/matlab/ref/cell.html) 
 Cell arrays are a type of array that can contain elements of different data types. They are useful for storing heterogeneous data.
 
 Some examples:
@@ -200,7 +200,7 @@ C = {1, 'hello', [2 3 4]};
 D = {[], 'hello', []};
 ```
 
-## Tables
+## [Tables](https://www.mathworks.com/help/matlab/tables.html)
 
 Example:
 ```
@@ -213,7 +213,7 @@ height = [1.65; 1.78; 1.72; 1.85; 1.63];
 T = table(name, age, height);
 ```
 
-You can also add row names to the table by specifying them in the "RowNames" argument:
+You can also add row names to the table by specifying them in the `'RowNames'` argument:
 ```
 % Define the variables
 name = {'Alice'; 'Bob'; 'Charlie'; 'David'; 'Emily'};
@@ -223,7 +223,7 @@ height = [1.65; 1.78; 1.72; 1.85; 1.63];
 % Create the table with row names
 T = table(age, height, 'RowNames', name);
 ```
-You can also add variable descriptions and units using the "VariableDescriptions" and "VariableUnits" arguments:
+You can also add variable descriptions and units using the `'VariableDescriptions'` and `'VariableUnits'` arguments:
 ```
 % Define the variables
 name = {'Alice'; 'Bob'; 'Charlie'; 'David'; 'Emily'};
@@ -237,8 +237,30 @@ T = table(age, height, 'RowNames', name, ...
 
 ```
 
-# Supported Paradigms
+# [Supported Paradigms](https://www.cdslab.org/matlab/notes/preliminary-foundations/matlab-for-beginners/index.html)
+Matlab supports several programming paradigms, including:
+1. Imperative programming: This is the most common paradigm used in Matlab, where programs are composed of a sequence of statements that change the program state. It includes the use of loops, conditional statements, and function calls.
+
+2. Functional programming: This paradigm emphasizes the use of functions and avoids changing the program state. In Matlab, this can be achieved through the use of anonymous functions, function handles, and higher-order functions.
+
+3. Object-oriented programming: This paradigm emphasizes the use of objects and classes to represent and manipulate data. Matlab supports object-oriented programming through the use of classes, methods, and properties.
+
+4. Procedural Programming: Matlab supports procedural programming, which is a programming paradigm that focuses on procedures or subroutines that are called to perform specific tasks. Matlab supports procedural programming through the use of functions and scripts. Matlab also supports other procedural programming constructs, such as loops, conditional statements, and variables. 
 
 # Under-the-hood
 
+## Interpretation
+Instead of compilation, Matlab uses interpretation, where [An interpreter takes as input a program in some language, and performs the actions written in that language on some machine.](https://www.cdslab.org/matlab/notes/preliminary-foundations/matlab-for-beginners/index.html). [As soon as you type a MATLAB command on the MATLAB’s command-line and press enter, the MATLAB interpreter executes the statement. MATLAB programs can also be compiled using MATLAB Compiler, to create standalone applications to be executed later when desired.](https://www.cdslab.org/matlab/notes/preliminary-foundations/matlab-for-beginners/index.html)
+
+## Memory Management
+Matlab uses a dynamic memory allocation technique known as [garbage collection](https://www.mathworks.com/help/compiler_sdk/cxx/about-memory-management-and-cleanup.html) to manage memory usage. When a variable is no longer needed or is reassigned, Matlab automatically frees up the memory it was using. This helps to prevent memory leaks and makes memory management easier for the programmer.
+
+## Language Interfacing
+Matlab is designed to be highly interoperable with other programming languages, software, and hardware. It provides a number of tools and functions that allow it to interface with external programs, libraries, and hardware devices.
+
+Matlab supports several popular programming languages, including C, C++, Java, Python, and .NET, through the use of external libraries and toolboxes. This allows programmers to integrate code written in other languages into Matlab programs, or to call Matlab functions from other languages.
+
 # Final Reflection
+![image](https://user-images.githubusercontent.com/113137184/230234599-7ca5e41a-3bdc-46f5-9288-72c7a0d6658d.png)
+
+Overall, Matlab is a pretty cool language but the end of the semester student burnout is real so I would have to relearn a lot of it :)
