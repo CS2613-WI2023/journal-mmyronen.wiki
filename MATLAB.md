@@ -94,14 +94,6 @@ elseif condition2
 else
     % Code to execute if all conditions are false
 end
-
-if condition1
-    % Code to execute if condition1 is true
-elseif condition2
-    % Code to execute if condition2 is true
-else
-    % Code to execute if all conditions are false
-end
 ```
 
 ### switch
@@ -179,6 +171,71 @@ result = myFunction(5);
 This will call the myFunction function with an input of 5, and store the result in the variable result.
 
 # Data Structures and Libraries
+The main data structures in Matlab are arrays, cell arrays, and tables.
+
+## Arrays
+Arrays are the fundamental data structure in Matlab, and they can be used to store both numerical and non-numerical data. Matlab supports several types of arrays, including vectors, matrices, and multidimensional arrays.
+
+The general syntax to make an array is using the `[]` brackets:
+```
+A = [1, 2, 3, 4, 5];
+```
+Since Matlab is used for mathematical purposes a lot of the time, an array is interpreted as a vector and can be created using the various methods below:
+```
+B = 1:5; % creates a row vector [1, 2, 3, 4, 5]
+C = 0:0.5:2; % creates a row vector [0, 0.5, 1, 1.5, 2]
+D = 10:-2:2; % creates a row vector [10, 8, 6, 4, 2]
+E = linspace(0, 1, 5); % creates a linearly spaces row vector [0, 0.25, 0.5, 0.75, 1]
+F = logspace(0, 2, 3); % creates a logarithmically spaced row vector [1, 10, 100]
+```
+
+## Cell Arrays 
+Cell arrays are a type of array that can contain elements of different data types. They are useful for storing heterogeneous data.
+
+Some examples:
+```
+A = {'hello'};
+B = {'apple', 'banana', 'cherry'};
+C = {1, 'hello', [2 3 4]};
+D = {[], 'hello', []};
+```
+
+## Tables
+
+Example:
+```
+% Define the variables
+name = {'Alice'; 'Bob'; 'Charlie'; 'David'; 'Emily'};
+age = [25; 32; 27; 41; 29];
+height = [1.65; 1.78; 1.72; 1.85; 1.63];
+
+% Create the table
+T = table(name, age, height);
+```
+
+You can also add row names to the table by specifying them in the "RowNames" argument:
+```
+% Define the variables
+name = {'Alice'; 'Bob'; 'Charlie'; 'David'; 'Emily'};
+age = [25; 32; 27; 41; 29];
+height = [1.65; 1.78; 1.72; 1.85; 1.63];
+
+% Create the table with row names
+T = table(age, height, 'RowNames', name);
+```
+You can also add variable descriptions and units using the "VariableDescriptions" and "VariableUnits" arguments:
+```
+% Define the variables
+name = {'Alice'; 'Bob'; 'Charlie'; 'David'; 'Emily'};
+age = [25; 32; 27; 41; 29];
+height = [1.65; 1.78; 1.72; 1.85; 1.63];
+
+% Create the table with descriptions and units
+T = table(age, height, 'RowNames', name, ...
+    'VariableDescriptions', {'Age of the person', 'Height of the person'}, ...
+    'VariableUnits', {'years', 'meters'});
+
+```
 
 # Supported Paradigms
 
